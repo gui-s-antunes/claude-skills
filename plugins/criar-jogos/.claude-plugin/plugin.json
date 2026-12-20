@@ -1,0 +1,15 @@
+{
+  "name": "criar-jogos",
+  "version": "0.1.0",
+  "description": "Planeja e constrói jogos 2D ou 3D com IA, da checagem da máquina e escolha de ferramentas (com custo estimado) até a publicação.",
+  "author": {
+    "name": "Guilherme"
+  },
+  "keywords": [
+    "jogos",
+    "game dev",
+    "three.js",
+    "godot",
+    "blender"
+  ]
+}

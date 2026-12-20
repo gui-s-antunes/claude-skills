@@ -1,0 +1,13 @@
+# Dados e configurações pessoais nunca entram no repositório
+estudos-config.json
+revisoes.csv
+memoria.md
+perfil.md
+backlog.json
+agenda-hoje.*
+calibracao.json
+historico/
+.env
+*.plugin
+.DS_Store
+__pycache__/

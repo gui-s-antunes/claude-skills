@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>{{TITULO}}</title>
+<!-- KaTeX para fórmulas. O script gerar_pdf.py troca estes links do CDN pela cópia
+     local embutida na skill (assets/katex/), então funciona mesmo sem internet. -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body, {delimiters: [
+          {left: '$$', right: '$$', display: true},
+          {left: '\\(', right: '\\)', display: false}
+        ]}); window.__katexDone = true;"></script>
+<style>
+  /* ---------- Base ---------- */
+  :root {
+    --ink: #1f2937;          /* texto principal */
+    --ink-soft: #4b5563;     /* texto secundário */
+    --brand: #1d4ed8;        /* azul principal (títulos) */
+    --brand-dark: #1e3a8a;
+    --def-bg: #eff6ff;  --def-border: #2563eb;   /* Definição: azul */
+    --ex-bg: #f0fdf4;   --ex-border: #16a34a;    /* Exemplo: verde */
+    --res-bg: #faf5ff;  --res-border: #9333ea;   /* Exercício resolvido: roxo */
+    --at-bg: #fffbeb;   --at-border: #d97706;    /* Atenção: âmbar */
+    --dica-bg: #f0fdfa; --dica-border: #0d9488;  /* Dica: teal */
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    color: var(--ink);
+    font-size: 11.5pt;
+    line-height: 1.55;
+    margin: 0;
+    padding: 0 8mm;
+  }
+  p { margin: 0.5em 0 0.9em; text-align: justify; }
+  strong { color: var(--brand-dark); }
+
+  h1, h2, h3 { font-family: Georgia, 'Times New Roman', serif; color: var(--brand-dark); }
+  h2 {
+    font-size: 17pt; margin: 1.6em 0 0.5em;
+    border-bottom: 2.5px solid var(--brand); padding-bottom: 4px;
+    page-break-after: avoid; break-after: avoid;
+  }
+  h3 { font-size: 13.5pt; margin: 1.3em 0 0.4em; page-break-after: avoid; break-after: avoid; }
+
+  /* ---------- Capa ---------- */
+  .capa {
+    height: 250mm; display: flex; flex-direction: column; justify-content: center;
+    text-align: center; page-break-after: always; break-after: page;
+  }
+  .capa .kicker { text-transform: uppercase; letter-spacing: 3px; color: var(--brand); font-weight: 600; font-size: 10pt; }
+  .capa h1 { font-size: 30pt; margin: 0.4em 0 0.2em; }
+  .capa .subtitulo { font-size: 13pt; color: var(--ink-soft); margin-bottom: 2.5em; }
+  .capa .meta {
+    display: inline-block; margin: 0 auto; text-align: left;
+    border-top: 1px solid #d1d5db; border-bottom: 1px solid #d1d5db;
+    padding: 1em 2em; color: var(--ink-soft); font-size: 10.5pt; line-height: 1.9;
+  }
+  .capa .meta b { color: var(--ink); }
+
+  /* ---------- Mapa do assunto ---------- */
+  .mapa {
+    background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+    border: 1px solid #c7d2fe; border-radius: 10px;
+    padding: 1em 1.4em; margin: 1em 0 1.5em;
+    page-break-inside: avoid; break-inside: avoid;
+  }
+  .mapa h2 { border: none; margin-top: 0.2em; }
+  .mapa ol { margin: 0.3em 0; padding-left: 1.4em; }
+  .mapa li { margin-bottom: 0.35em; }
+
+  /* ---------- Caixas didáticas ---------- */
+  .box {
+    border-radius: 8px; padding: 0.8em 1.1em 0.6em; margin: 1em 0;
+    page-break-inside: avoid; break-inside: avoid;
+    border-left-style: solid; border-left-width: 4.5px;
+  }
+  .box .box-titulo {
+    font-weight: 700; font-size: 10pt; text-transform: uppercase;
+    letter-spacing: 1.2px; margin-bottom: 0.35em;
+  }
+  .box p:last-child { margin-bottom: 0.2em; }
+  .box-definicao { background: var(--def-bg); border-left-color: var(--def-border); }
+  .box-definicao .box-titulo { color: var(--def-border); }
+  .box-exemplo   { background: var(--ex-bg); border-left-color: var(--ex-border); }
+  .box-exemplo   .box-titulo { color: var(--ex-border); }
+  .box-resolvido { background: var(--res-bg); border-left-color: var(--res-border); }
+  .box-resolvido .box-titulo { color: var(--res-border); }
+  .box-atencao   { background: var(--at-bg); border-left-color: var(--at-border); }
+  .box-atencao   .box-titulo { color: var(--at-border); }
+  .box-dica      { background: var(--dica-bg); border-left-color: var(--dica-border); }
+  .box-dica      .box-titulo { color: var(--dica-border); }
+
+  /* Passos numerados dentro de exercício resolvido */
+  .passo { margin: 0.5em 0; padding-left: 2.2em; position: relative; }
+  .passo::before {
+    content: attr(data-n); position: absolute; left: 0; top: 0.05em;
+    width: 1.5em; height: 1.5em; border-radius: 50%;
+    background: var(--res-border); color: #fff; font-weight: 700; font-size: 9.5pt;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ---------- Fórmula destacada ---------- */
+  .formula-destaque {
+    text-align: center; margin: 1em auto; padding: 0.7em 1em;
+    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;
+    page-break-inside: avoid; break-inside: avoid;
+  }
+  .legenda-formula { font-size: 10pt; color: var(--ink-soft); margin-top: 0.4em; }
+  .legenda-formula td { padding: 1px 8px; }
+
+  /* ---------- Exercícios ---------- */
+  .questao { margin: 1.2em 0; page-break-inside: avoid; break-inside: avoid; }
+  .questao .enunciado-tag {
+    display: inline-block; background: var(--brand); color: #fff; border-radius: 5px;
+    font-size: 9.5pt; font-weight: 700; padding: 2px 9px; margin-right: 6px;
+  }
+  .questao .fonte-questao { font-size: 9.5pt; color: var(--ink-soft); font-style: italic; }
+  .alternativas { list-style: none; padding-left: 0.4em; margin: 0.5em 0; }
+  .alternativas li { margin: 0.25em 0; padding-left: 1.8em; text-indent: -1.8em; }
+
+  .gabarito-item { margin: 1em 0; page-break-inside: avoid; break-inside: avoid;
+    border-left: 4px solid #16a34a; background: #f9fafb; border-radius: 0 8px 8px 0;
+    padding: 0.7em 1.1em; }
+  .gabarito-item .resposta { font-weight: 700; color: #15803d; }
+
+  /* ---------- Referências ---------- */
+  .referencias ol { padding-left: 1.4em; }
+  .referencias li { margin-bottom: 0.5em; font-size: 10.5pt; }
+  .referencias a { color: var(--brand); word-break: break-all; }
+
+  .quebra { page-break-before: always; break-before: page; }
+
+  /* ---------- SVG / figuras ---------- */
+  figure { margin: 1em auto; text-align: center; page-break-inside: avoid; break-inside: avoid; }
+  figcaption { font-size: 9.5pt; color: var(--ink-soft); margin-top: 0.3em; }
+  table.tabela { border-collapse: collapse; margin: 1em auto; }
+  table.tabela th { background: var(--brand-dark); color: #fff; padding: 5px 12px; font-size: 10.5pt; }
+  table.tabela td { border: 1px solid #d1d5db; padding: 5px 12px; font-size: 10.5pt; }
+</style>
+</head>
+<body>
+
+<!-- ===================== CAPA ===================== -->
+<div class="capa">
+  <div class="kicker">Material didático · {{CONTEXTO_PROVA}}</div>
+  <h1>{{TITULO}}</h1>
+  <div class="subtitulo">{{SUBTITULO — ex.: "Explicado do zero, com exemplos e exercícios resolvidos"}}</div>
+  <div class="meta">
+    <b>Baseado em:</b> {{ARQUIVO_ORIGINAL}}, páginas {{PAGINAS}}<br>
+    <b>Modo:</b> {{Explicação completa | Resumo didático}}<br>
+    <b>Gerado em:</b> {{DATA}}
+  </div>
+</div>
+
+<!-- ===================== MAPA DO ASSUNTO ===================== -->
+<div class="mapa">
+  <h2>🗺 Mapa do assunto</h2>
+  <p>{{Parágrafo curto: o que o leitor vai aprender e por que importa / onde cai.}}</p>
+  <ol>
+    <li><b>{{Seção 1}}</b> — {{uma linha}}</li>
+    <li><b>{{Seção 2}}</b> — {{uma linha}}</li>
+  </ol>
+</div>
+
+<!-- ===================== EXEMPLO DE SEÇÃO ===================== -->
+<h2>1. {{Título da seção}}</h2>
+<p>{{Comece pelo concreto: situação real ou exemplo numérico...}}</p>
+
+<div class="box box-definicao">
+  <div class="box-titulo">📘 Definição</div>
+  <p>{{Definição formal, com os termos técnicos explicados.}}</p>
+</div>
+
+<div class="formula-destaque">
+  $$P = P_0 + \rho \, g \, h$$
+  <table class="legenda-formula" align="center">
+    <tr><td>\(P\)</td><td>pressão total no ponto (Pa)</td></tr>
+    <tr><td>\(\rho\)</td><td>densidade do líquido (kg/m³)</td></tr>
+  </table>
+</div>
+
+<div class="box box-exemplo">
+  <div class="box-titulo">✅ Exemplo</div>
+  <p>{{Exemplo aplicando o conceito recém-apresentado.}}</p>
+</div>
+
+<div class="box box-resolvido">
+  <div class="box-titulo">✏️ Exercício resolvido</div>
+  <p><b>Enunciado:</b> {{...}}</p>
+  <div class="passo" data-n="1">{{Primeiro passo do raciocínio — inclusive COMO decidir o que usar.}}</div>
+  <div class="passo" data-n="2">{{Segundo passo...}}</div>
+</div>
+
+<div class="box box-atencao">
+  <div class="box-titulo">⚠️ Atenção</div>
+  <p>{{Pegadinha ou erro comum, no ponto exato onde a confusão nasceria.}}</p>
+</div>
+
+<div class="box box-dica">
+  <div class="box-titulo">💡 Dica</div>
+  <p>{{Analogia, mnemônico ou atalho de memorização.}}</p>
+</div>
+
+<!-- ===================== EXERCÍCIOS ===================== -->
+<h2 class="quebra">Exercícios de fixação</h2>
+<p>Tente resolver antes de olhar o gabarito comentado (na seção seguinte).</p>
+
+<div class="questao">
+  <span class="enunciado-tag">Questão 1</span>
+  <span class="fonte-questao">(Cesgranrio — Petrobras 2023) ou (Inédita, estilo Cesgranrio)</span>
+  <p>{{Enunciado...}}</p>
+  <ol class="alternativas" type="A">
+    <li>(A) {{...}}</li>
+    <li>(B) {{...}}</li>
+  </ol>
+</div>
+
+<!-- ===================== GABARITO ===================== -->
+<h2 class="quebra">Gabarito comentado</h2>
+<div class="gabarito-item">
+  <p><span class="resposta">Questão 1 — Letra C.</span> {{Resolução completa, passo a passo,
+  e por que as alternativas erradas são tentadoras.}}</p>
+</div>
+
+<!-- ===================== REFERÊNCIAS ===================== -->
+<div class="referencias">
+  <h2 class="quebra">Referências</h2>
+  <ol>
+    <li>{{ARQUIVO_ORIGINAL}} — páginas {{PAGINAS}} (material de origem).</li>
+    <li>{{Título da fonte web}}. Disponível em: <a href="{{URL}}">{{URL}}</a>.</li>
+  </ol>
+</div>
+
+</body>
+</html>

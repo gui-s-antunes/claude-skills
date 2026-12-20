@@ -1,0 +1,9 @@
+{
+  "name": "estudo-concursos",
+  "version": "0.1.0",
+  "description": "Sessão de estudo diária para concursos: revisão espaçada, cadernos e favoritas do Tec Concursos (opcional), questões inéditas no estilo da banca com relatório de desempenho e PDFs com a resolução do que você errou. Tudo o que é pessoal fica num arquivo de configuração no seu Google Drive.",
+  "author": {
+    "name": "Guilherme"
+  },
+  "keywords": ["concurso", "estudo", "revisão espaçada", "tec concursos", "questões", "banca"]
+}

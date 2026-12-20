@@ -1,0 +1,14 @@
+{
+  "name": "dia-a-dia",
+  "version": "0.1.0",
+  "description": "Organização pessoal e conversa: agenda do dia com time-boxing, Google Calendar e lembretes no Windows, e um modo de bate-papo livre com memória própria.",
+  "author": {
+    "name": "Guilherme"
+  },
+  "keywords": [
+    "agenda",
+    "time-boxing",
+    "google calendar",
+    "bate-papo"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "claude-skills",
+  "owner": {
+    "name": "Guilherme"
+  },
+  "metadata": {
+    "description": "Skills e plugins do Guilherme para o Claude: estudo para concursos, organização do dia e criação de jogos com IA."
+  },
+  "plugins": [
+    {
+      "name": "estudo-concursos",
+      "source": "./plugins/estudo-concursos",
+      "description": "Sessão de estudo diária para concursos: revisão espaçada, cadernos e favoritas do Tec Concursos (opcional), questões inéditas no estilo da banca com relatório de desempenho e PDFs com a resolução do que você errou. Tudo o que é pessoal fica num arquivo de configuração no seu Google Drive.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "dia-a-dia",
+      "source": "./plugins/dia-a-dia",
+      "description": "Organização pessoal e conversa: agenda do dia com time-boxing, Google Calendar e lembretes no Windows, e um modo de bate-papo livre com memória própria.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "ferramentas-de-estudo",
+      "source": "./plugins/ferramentas-de-estudo",
+      "description": "Ferramentas de estudo avulsas: sessão completa a partir de um PDF, menu de 7 prompts de estudo e o sistema NotebookLM + Anki com modo aluno.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "criar-jogos",
+      "source": "./plugins/criar-jogos",
+      "description": "Planeja e constrói jogos 2D ou 3D com IA, da checagem da máquina e escolha de ferramentas (com custo estimado) até a publicação.",
+      "version": "0.1.0"
+    }
+  ]
+}

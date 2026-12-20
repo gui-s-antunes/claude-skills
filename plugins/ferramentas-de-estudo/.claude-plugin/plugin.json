@@ -1,0 +1,15 @@
+{
+  "name": "ferramentas-de-estudo",
+  "version": "0.1.0",
+  "description": "Ferramentas de estudo avulsas: sessão completa a partir de um PDF, menu de 7 prompts de estudo e o sistema NotebookLM + Anki com modo aluno.",
+  "author": {
+    "name": "Guilherme"
+  },
+  "keywords": [
+    "estudo",
+    "pdf",
+    "notebooklm",
+    "anki",
+    "flashcards"
+  ]
+}
